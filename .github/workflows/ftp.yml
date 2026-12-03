@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Build the pages
+        run: python3 build.py
       - name: Check the built pages
         run: python3 hooks/pre-commit --all
       - name: Upload

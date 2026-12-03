@@ -16,7 +16,8 @@ repository on pushes to `main`).
 - The page list (`PAGES`) and the navigation (`TOP`, `FLIGHT`) are defined in
   `build.py`. Adding a page means adding a file to `content/`, an entry to
   `PAGES`, and usually one to `TOP`.
-- Do not hand-edit anything in `html/`; it is generated output.
+- Do not hand-edit anything in `html/`; it is generated output and left out
+  of git. Commit only the source change; the deploy builds the pages.
 
 ## Build and checks
 
@@ -27,9 +28,8 @@ pre-commit run --all-files
 
 `build.py` verifies that every content file has a `PAGES` entry, that all
 referenced images exist, and that no slot is left unfilled. The
-`HTML build check` pre-commit hook refuses commits where the tracked
-`html/` does not match the build — always commit the regenerated pages
-together with their source change.
+`HTML build check` pre-commit hook verifies the generated pages against
+the build before upload.
 
 The generated pages deliberately use plain HTML: the web server only expands
 server-side includes in `.shtml` files, so shared markup is pasted in by
