@@ -15,10 +15,10 @@ python3 build.py        # wrap content/ in layout.html, write html/
 pre-commit install
 ```
 
-The generated pages are written to `html/` and committed — always commit the
-rebuilt pages together with their source change; the `HTML build check`
-pre-commit hook refuses commits where they diverge. Pull requests run the same
-checks via `.github/workflows/pre-commit.yml`.
+The generated pages are written to `html/` and left out of git; the deploy
+workflow builds them before uploading. The `HTML build check` pre-commit hook
+still verifies the generated pages against the build. Pull requests run the
+same checks via `.github/workflows/pre-commit.yml`.
 
 ## Deploying
 
